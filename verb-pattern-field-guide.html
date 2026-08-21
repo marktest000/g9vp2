@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verb Pattern Field Guide</title>
+<style>
+  :root{
+    --bg:#0E1B2A;
+    --bg-alt:#122439;
+    --paper:#F3ECDA;
+    --paper-shadow:#D8CCA8;
+    --ink:#241C10;
+    --ink-soft:#4A4030;
+    --foam:#E9F2F5;
+    --foam-dim:#9FB3C2;
+    --gold:#C9A227;
+    --gold-bright:#E4C158;
+
+    --c-infinitive:#3E7CB1;
+    --c-gerund:#2F9E8F;
+    --c-meaning:#8B5FBF;
+    --c-syntax:#C97B2E;
+    --c-subjunctive:#8C3B3B;
+    --c-idiomatic:#A24B78;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(201,162,39,0.08), transparent 55%),
+      radial-gradient(ellipse at 85% 10%, rgba(62,124,177,0.10), transparent 50%),
+      var(--bg);
+    color:var(--foam);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.5;
+  }
+  .serif{
+    font-family:"Iowan Old Style","Palatino Linotype","URW Palladio",Georgia,serif;
+  }
+  .mono{
+    font-family:"JetBrains Mono","Courier New",monospace;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important;}
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:36px 24px 60px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    text-align:center;
+    margin-bottom:36px;
+    padding-bottom:26px;
+    border-bottom:1px solid rgba(201,162,39,0.35);
+  }
+  .eyebrow{
+    font-family:"JetBrains Mono","Courier New",monospace;
+    font-size:0.72rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    opacity:0.9;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:"Iowan Old Style","Palatino Linotype","URW Palladio",Georgia,serif;
+    font-size:clamp(2rem, 4.4vw, 3rem);
+    margin:0 0 10px;
+    color:var(--foam);
+    font-weight:normal;
+    letter-spacing:0.5px;
+  }
+  header p{
+    max-width:620px;
+    margin:0 auto;
+    color:var(--foam-dim);
+    font-size:1.02rem;
+  }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:8px 0 20px;
+  }
+  .section-label .num{
+    font-family:"JetBrains Mono","Courier New",monospace;
+    font-size:0.78rem;
+    color:var(--gold-bright);
+    border:1px solid rgba(201,162,39,0.5);
+    border-radius:20px;
+    padding:3px 11px;
+  }
+  .section-label h2{
+    font-family:"Iowan Old Style","Palatino Linotype","URW Palladio",Georgia,serif;
+    font-weight:normal;
+    font-size:1.35rem;
+    margin:0;
+    color:var(--foam);
+  }
+  .section-label .rule{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, rgba(201,162,39,0.5), transparent);
+  }
+
+  /* ---------- PANEL GRID (the six specimens) ---------- */
+  .panel-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+    margin-bottom:48px;
+  }
+  .panel{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    padding:20px 20px 18px;
+    position:relative;
+    box-shadow:0 10px 24px rgba(0,0,0,0.35);
+    border-top:5px solid var(--pin);
+  }
+  .panel::before{
+    content:"";
+    position:absolute;
+    top:-5px; left:22px;
+    width:14px; height:5px;
+    background:var(--pin-bright, var(--pin));
+  }
+  .panel-num{
+    font-family:"JetBrains Mono","Courier New",monospace;
+    font-size:0.72rem;
+    letter-spacing:1px;
+    color:var(--pin);
+    font-weight:bold;
+    margin-bottom:6px;
+  }
+  .panel-title{
+    font-family:"Iowan Old Style","Palatino Linotype","URW Palladio",Georgia,serif;
+    font-size:1.18rem;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .panel-rule{
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+    line-height:1.45;
+    min-height:58px;
+  }
+  .panel-rule .formula{
+    display:inline-block;
+    font-family:"JetBrains Mono","Courier New",monospace;
+    font-size:0.78rem;
+    background:rgba(0,0,0,0.06);
+    padding:1px 6px;
+    border-radius:4px;
+    color:var(--ink);
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+  }
+  .verb-chip{
+    font-family:inherit;
+    font-size:0.86rem;
+    font-weight:600;
+    background:rgba(255,255,255,0.55);
+    border:1px solid var(--paper-shadow);
+    color:var(--ink);
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .verb-chip:hover{
+    background:var(--pin);
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 4px 10px rgba(0,0,0,0.25);
+  }
+  .verb-chip.active{
+    background:var(--pin);
+    color:#fff;
+    box-shadow:0 0 0 3px rgba(255,255,255,0.35) inset;
+  }
+
+  /* category color assignment */
+  .panel[data-cat="infinitive"]{--pin:var(--c-infinitive);}
+  .panel[data-cat="gerund"]{--pin:var(--c-gerund);}
+  .panel[data-cat="meaning"]{--pin:var(--c-meaning);}
+  .panel[data-cat="syntax"]{--pin:var(--c-syntax);}
+  .panel[data-cat="subjunctive"]{--pin:var(--c-subjunctive);}
+  .panel[data-cat="idiomatic"]{--pin:var(--c-idiomatic);}
+
+  @media (max-width:860px){
+    .panel-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:560px){
+    .panel-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- DICTIONARY / EXAMINATION AREA ---------- */
+  .dictionary{
+    background:var(--bg-alt);
+    border:1px solid rgba(201,162,39,0.3);
+    border-radius:6px;
+    padding:8px;
+    min-height:280px;
+  }
+  .dict-inner{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    min-height:264px;
+    padding:34px 38px 38px;
+    position:relative;
+  }
+  .dict-placeholder{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    min-height:220px;
+    color:var(--ink-soft);
+    gap:10px;
+  }
+  .dict-placeholder .glyph{
+    font-size:2.2rem;
+    opacity:0.55;
+  }
+  .dict-placeholder p{
+    font-size:1rem;
+    max-width:340px;
+    margin:0;
+  }
+
+  .dict-entry{
+    animation:fadeUp 0.35s ease;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .dict-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+    border-bottom:2px solid var(--pin, var(--gold));
+    padding-bottom:14px;
+    margin-bottom:18px;
+  }
+  .dict-word{
+    font-family:"Iowan Old Style","Palatino Linotype","URW Palladio",Georgia,serif;
+    font-size:2rem;
+    color:var(--ink);
+  }
+  .dict-badge{
+    font-family:"JetBrains Mono","Courier New",monospace;
+    font-size:0.72rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--pin, var(--gold));
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .dict-note{
+    font-size:0.98rem;
+    color:var(--ink-soft);
+    margin:0 0 20px;
+    max-width:760px;
+  }
+
+  .sense{
+    border-left:3px solid var(--pin, var(--gold));
+    padding:4px 0 4px 16px;
+    margin-bottom:18px;
+  }
+  .sense-label{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--pin, var(--gold));
+    font-weight:bold;
+    margin-bottom:4px;
+  }
+  .sense-formula{
+    display:inline-block;
+    font-family:"JetBrains Mono","Courier New",monospace;
+    font-size:0.82rem;
+    background:rgba(0,0,0,0.06);
+    padding:2px 8px;
+    border-radius:4px;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .sense-example{
+    font-size:0.98rem;
+    color:var(--ink);
+    padding-left:2px;
+  }
+  .sense-example::before{
+    content:"“";
+    color:var(--ink-soft);
+  }
+  .sense-example::after{
+    content:"”";
+    color:var(--ink-soft);
+  }
+  .sense-example b{color:var(--pin, var(--ink));}
+
+  .callout{
+    border-radius:6px;
+    padding:12px 16px;
+    margin-top:14px;
+    font-size:0.92rem;
+    line-height:1.5;
+  }
+  .callout-mistake{
+    background:rgba(140,59,59,0.08);
+    border:1px solid rgba(140,59,59,0.35);
+    color:#5b2323;
+  }
+  .callout-mistake .label{font-weight:bold; color:#8C3B3B;}
+  .callout-mistake s{opacity:0.7;}
+  .callout-also{
+    background:rgba(47,158,143,0.08);
+    border:1px solid rgba(47,158,143,0.35);
+    color:#1c4f47;
+  }
+  .callout-also .label{font-weight:bold; color:#2F9E8F;}
+
+  footer{
+    text-align:center;
+    font-size:0.78rem;
+    color:var(--foam-dim);
+    margin-top:34px;
+    opacity:0.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">A Field Guide To</div>
+    <h1>Verb Patterns</h1>
+    <p>Six families of English verb complementation — gerund, infinitive, and the exceptions that break the rules. Click any verb below to examine it closely.</p>
+  </header>
+
+  <div class="section-label">
+    <span class="num">I.</span>
+    <h2>The Six Specimens</h2>
+    <span class="rule"></span>
+  </div>
+
+  <div class="panel-grid" id="panelGrid"></div>
+
+  <div class="section-label">
+    <span class="num">II.</span>
+    <h2>Specimen Examination</h2>
+    <span class="rule"></span>
+  </div>
+
+  <div class="dictionary" id="dictionary">
+    <div class="dict-inner" id="dictInner">
+      <div class="dict-placeholder">
+        <div class="glyph">🔎</div>
+        <p>Select a verb above to examine its pattern closely — meaning, formula, examples, and common mistakes.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>7th Grade ESL · B1–B2 · Gerunds, Infinitives, Subjunctive &amp; Idiomatic Verb Patterns</footer>
+</div>
+
+<script>
+const CATEGORIES = [
+  {
+    id:"infinitive", num:"N°01", title:"Always Infinitive",
+    rule:'Followed only by <span class="formula">to + verb</span>. Never takes -ing.',
+    verbs:["afford","decide","hope","seem","threaten"]
+  },
+  {
+    id:"gerund", num:"N°02", title:"Always Gerund",
+    rule:'Followed only by <span class="formula">verb + -ing</span>. Never takes an infinitive.',
+    verbs:["avoid","deny","enjoy","give up","practise"]
+  },
+  {
+    id:"meaning", num:"N°03", title:"Both — Change of Meaning",
+    rule:"Takes either form, but -ing and to+verb express genuinely different meanings.",
+    verbs:["remember","stop","try"]
+  },
+  {
+    id:"syntax", num:"N°04", title:"Both — Change of Syntax",
+    rule:"The form depends on whether a personal object is stated, not on meaning.",
+    verbs:["advise","teach","allow","forbid","start"]
+  },
+  {
+    id:"subjunctive", num:"N°05", title:"Subjunctive (Mandative)",
+    rule:'After <span class="formula">that + subject</span>, use the bare base form — no -s, no -ing, no to.',
+    verbs:["recommend","suggest","insist"]
+  },
+  {
+    id:"idiomatic", num:"N°06", title:"Idiomatic / Fixed",
+    rule:"Breaks its own usual rule in one fossilized, memorized phrase.",
+    verbs:["dread","come"]
+  }
+];
+
+const DICTIONARY = {
+  avoid:{category:"gerund", senses:[
+    {formula:"avoid + -ing", example:"I always avoid <b>driving</b> in heavy traffic."},
+    {formula:"avoid + -ing", example:"She avoided <b>answering</b> the question directly."}
+  ], note:"One of the classic 'gerund-only' verbs — always followed by -ing, never an infinitive.",
+   mistake:'avoid <s>to drive</s> in traffic — "avoid" never takes a "to + verb" infinitive.'},
+
+  deny:{category:"gerund", senses:[
+    {formula:"deny + -ing", example:"He denied <b>breaking</b> the window, but everyone saw him."},
+    {formula:"deny + -ing", example:"The company denied <b>knowing</b> about the leak."}
+  ], note:"Used to reject responsibility for something that already happened or is being alleged.",
+   mistake:'deny <s>to break</s> the window — not standard English.'},
+
+  enjoy:{category:"gerund", senses:[
+    {formula:"enjoy + -ing", example:"We really enjoy <b>hiking</b> in the mountains."},
+    {formula:"enjoy + -ing", example:"I enjoy <b>reading</b> before bed."}
+  ], note:"Verbs of feeling or attitude like this (enjoy, dislike, resent) take the gerund.",
+   mistake:'enjoy <s>to hike</s> — "enjoy" has no infinitive use in standard English.'},
+
+  "give up":{category:"gerund", senses:[
+    {formula:"give up + -ing", example:"My dad finally gave up <b>smoking</b> after twenty years."},
+    {formula:"give up + -ing", example:"Don't give up <b>trying</b>."}
+  ], note:"A phrasal verb meaning 'stop a habit' — behaves like 'stop' in its habitual sense.",
+   mistake:'give up <s>to smoke</s> — not standard English.'},
+
+  practise:{category:"gerund", senses:[
+    {formula:"practise + -ing", example:"She practises <b>playing</b> the violin every day."}
+  ], note:"Describes repeating an activity in order to improve at it.",
+   mistake:'practise <s>to play</s> — not standard English.'},
+
+  afford:{category:"infinitive", senses:[
+    {formula:"afford + to + verb", example:"We can't afford <b>to buy</b> a new car right now."}
+  ], note:"Expresses having the ability or resources to do something.",
+   mistake:'afford <s>buying</s> — "afford" never takes -ing.'},
+
+  decide:{category:"infinitive", senses:[
+    {formula:"decide + to + verb", example:"After a long talk, they decided <b>to move</b> to a smaller apartment."}
+  ], note:"Expresses a choice about a future action.",
+   mistake:'decide <s>moving</s> — not standard English.'},
+
+  hope:{category:"infinitive", senses:[
+    {formula:"hope + to + verb", example:"I hope <b>to see</b> you again soon."}
+  ], note:"Expresses a wish about the future.",
+   mistake:'hope <s>seeing</s> you — not standard, though "hoping for a visit" is fine.'},
+
+  seem:{category:"infinitive", senses:[
+    {formula:"seem + to + verb", example:"The instructions seem <b>to be</b> more complicated than they really are."}
+  ], note:"A linking verb (like appear, tend) with no gerund form at all.",
+   mistake:'seem <s>being</s> — "seem" has no -ing form in English.'},
+
+  threaten:{category:"infinitive", senses:[
+    {formula:"threaten + to + verb", example:"The company threatened <b>to sue</b> the newspaper for the false story."}
+  ], note:"Expresses an intention, often negative, about the future.",
+   mistake:'threaten <s>suing</s> — not standard English.'},
+
+  remember:{category:"meaning", senses:[
+    {label:"Future duty — don't forget", formula:"remember + to + verb", example:"Please remember <b>to lock</b> the door when you leave the house."},
+    {label:"Past memory — recall", formula:"remember + -ing", example:"I remember <b>visiting</b> that castle when I was a child."}
+  ], note:"The two forms genuinely change the meaning. Ask: is this about the future (a task) or the past (a memory)?"},
+
+  stop:{category:"meaning", senses:[
+    {label:"Purpose — pause one activity to do another", formula:"stop + to + verb", example:"On the way home, we stopped <b>to buy</b> some fresh bread."},
+    {label:"Habit — end the activity itself", formula:"stop + -ing", example:"The doctor told him to stop <b>eating</b> so much sugar."}
+  ], note:"Don't confuse these: 'stopped to buy' and 'stopped buying' describe completely different actions."},
+
+  try:{category:"meaning", senses:[
+    {label:"Experiment with a method", formula:"try + -ing", example:"If the door is locked, try <b>opening</b> it from the other side."},
+    {label:"Make an effort at something difficult", formula:"try + to + verb", example:"She tried <b>to lift</b> the heavy box, but it wouldn't budge."}
+  ], note:"'Try doing' = see what happens as an experiment. 'Try to do' = struggle to achieve something hard."},
+
+  advise:{category:"syntax", senses:[
+    {label:"No personal object", formula:"advise + -ing", example:"The doctor advised <b>resting</b> for a week."},
+    {label:"With a personal object", formula:"advise + person + to + verb", example:"The doctor advised him <b>to rest</b> for at least a week."}
+  ], note:"As soon as a personal object appears, the pattern switches to the infinitive."},
+
+  teach:{category:"syntax", senses:[
+    {label:"Always with a personal object", formula:"teach + person + to + verb", example:"She taught her students <b>to write</b> clear essays."}
+  ], note:"A transitive-only verb in this pattern — it always needs a named person before the infinitive."},
+
+  allow:{category:"syntax", senses:[
+    {label:"No personal object — general rule", formula:"allow + -ing", example:"Some countries do not allow <b>selling</b> alcohol on Sundays."},
+    {label:"With a personal object", formula:"allow + person + to + verb", example:"The law allows citizens <b>to vote</b> at 18."}
+  ], note:"The same rule as 'advise': no object → gerund; personal object → infinitive."},
+
+  forbid:{category:"syntax", senses:[
+    {label:"No personal object — general rule", formula:"forbid + -ing", example:"The parking rules forbid <b>parking</b> in front of the fire station."},
+    {label:"With a personal object", formula:"forbid + person + to + verb", example:"They forbade him <b>to enter</b> the building."}
+  ], note:"Mirrors 'allow' exactly: no object → gerund; personal object → infinitive."},
+
+  start:{category:"syntax", senses:[
+    {label:"Usually free to use either form — except after the progressive", formula:"be starting + to + verb (not + -ing)", example:"It was starting <b>to rain</b> just as we got home."}
+  ], note:"'Start' normally takes -ing or to+verb freely, but English avoids stacking two -ing forms in a row — so use the infinitive right after 'starting'."},
+
+  dread:{category:"idiomatic", senses:[
+    {label:"Normal pattern", formula:"dread + -ing", example:"I dread <b>going</b> to the dentist."},
+    {label:"Fixed idiom — memorize as a whole phrase", formula:"dread to think", example:"I dread <b>to think</b> what might have happened if we'd left later."}
+  ], note:"'Dread to think' breaks the normal rule. It's a fossilized idiom, not a productive pattern you can extend to other verbs."},
+
+  come:{category:"idiomatic", senses:[
+    {label:"Gradually reach a state", formula:"come + to + verb", example:"Over time, she came <b>to believe</b> that honesty was the best policy."}
+  ], note:"Idiomatic — also: come to realize, come to understand, come to see. 'Come' has no gerund pattern with this meaning.",
+   mistake:'come <s>believing</s> — not used this way in English.'},
+
+  recommend:{category:"subjunctive", senses:[
+    {label:"Mandative subjunctive — formal, with a named subject", formula:"recommend + that + subject + base form", example:"The doctor recommends that she <b>see</b> a specialist immediately."},
+    {label:"Alternative — general advice, no subject", formula:"recommend + -ing", example:"For back pain, doctors often recommend <b>seeing</b> a physiotherapist."}
+  ], note:"Never 'recommend + person + to + verb' — use the that-clause with the base form, or drop the person and use -ing.",
+   mistake:'recommend her <s>to see</s> a specialist — this common pattern is NOT standard English.'},
+
+  suggest:{category:"subjunctive", senses:[
+    {label:"Mandative subjunctive", formula:"suggest + that + subject + base form", example:"The manual suggests that all users <b>back up</b> their files weekly."},
+    {label:"Alternative — general advice, no subject", formula:"suggest + -ing", example:"I suggest <b>backing up</b> your files regularly."}
+  ], note:"Same rule as 'recommend' — never + person + to + verb.",
+   mistake:'suggest you <s>to back up</s> your files — not standard English.'},
+
+  insist:{category:"subjunctive", senses:[
+    {label:"Mandative subjunctive — stays base form, even in the past", formula:"insist + that + subject + base form", example:"The teacher insisted that every student <b>submit</b> the essay by Friday."},
+    {label:"Related pattern", formula:"insist on + -ing", example:"She insisted <b>on paying</b> the bill herself."}
+  ], note:"The subjunctive form never changes for tense or subject — it's always the bare base form."}
+};
+
+const panelGrid = document.getElementById("panelGrid");
+const dictInner = document.getElementById("dictInner");
+const dictionarySection = document.getElementById("dictionary");
+
+function renderPanels(){
+  panelGrid.innerHTML = "";
+  CATEGORIES.forEach(cat=>{
+    const panel = document.createElement("div");
+    panel.className = "panel";
+    panel.dataset.cat = cat.id;
+
+    const chips = cat.verbs.map(v=>
+      `<button class="verb-chip" data-word="${v}">${v}</button>`
+    ).join("");
+
+    panel.innerHTML = `
+      <div class="panel-num">${cat.num}</div>
+      <h3 class="panel-title">${cat.title}</h3>
+      <p class="panel-rule">${cat.rule}</p>
+      <div class="chip-row">${chips}</div>
+    `;
+    panelGrid.appendChild(panel);
+  });
+
+  document.querySelectorAll(".verb-chip").forEach(btn=>{
+    btn.addEventListener("click", ()=> lookup(btn.dataset.word, btn));
+  });
+}
+
+function lookup(word, sourceBtn){
+  const entry = DICTIONARY[word];
+  if(!entry) return;
+
+  document.querySelectorAll(".verb-chip").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(`.verb-chip[data-word="${word}"]`).forEach(b=>b.classList.add("active"));
+
+  const catMeta = CATEGORIES.find(c=>c.id===entry.category);
+
+  const sensesHtml = entry.senses.map(s=>`
+    <div class="sense">
+      ${s.label ? `<div class="sense-label">${s.label}</div>` : ""}
+      <div class="sense-formula">${s.formula}</div>
+      <div class="sense-example">${s.example}</div>
+    </div>
+  `).join("");
+
+  const mistakeHtml = entry.mistake ? `
+    <div class="callout callout-mistake">
+      <span class="label">✕ Common mistake:</span> ${entry.mistake}
+    </div>` : "";
+
+  dictInner.innerHTML = `
+    <div class="dict-entry" style="--pin:var(--c-${entry.category})">
+      <div class="dict-head">
+        <span class="dict-word">${word}</span>
+        <span class="dict-badge">${catMeta ? catMeta.title : entry.category}</span>
+      </div>
+      <p class="dict-note">${entry.note}</p>
+      ${sensesHtml}
+      ${mistakeHtml}
+    </div>
+  `;
+
+  dictionarySection.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+renderPanels();
+</script>
+</body>
+</html>
