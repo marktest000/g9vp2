@@ -385,32 +385,32 @@ const CATEGORIES = [
   {
     id:"infinitive", num:"N°01", title:"Always Infinitive",
     rule:'Followed only by <span class="formula">to + verb</span>. Never takes -ing.',
-    verbs:["afford","decide","hope","seem","threaten"]
+    verbs:["afford","decide","hope","seem","threaten","want","plan","promise","refuse","manage"]
   },
   {
     id:"gerund", num:"N°02", title:"Always Gerund",
     rule:'Followed only by <span class="formula">verb + -ing</span>. Never takes an infinitive.',
-    verbs:["avoid","deny","enjoy","give up","practise"]
+    verbs:["avoid","deny","enjoy","give up","practise","mind","finish","consider","imagine","quit","admit"]
   },
   {
     id:"meaning", num:"N°03", title:"Both — Change of Meaning",
-    rule:"Takes either form, but -ing and to+verb express genuinely different meanings.",
-    verbs:["remember","stop","try"]
+    rule:"Takes either form, but -ing and to+verb express genuinely different meanings. A few common adjectives (afraid, sorry) follow the same logic.",
+    verbs:["remember","stop","try","forget","regret","mean","go on","afraid","sorry","like","love","hate","prefer"]
   },
   {
     id:"syntax", num:"N°04", title:"Both — Change of Syntax",
-    rule:"The form depends on whether a personal object is stated, not on meaning.",
-    verbs:["advise","teach","allow","forbid","start"]
+    rule:"The correct form depends on the sentence structure — a stated personal object, an existing -ing form nearby, or an implied passive meaning — not on a difference in meaning.",
+    verbs:["advise","teach","allow","forbid","start","encourage","permit","invite","remind","begin","continue","cease","need","require"]
   },
   {
-    id:"subjunctive", num:"N°05", title:"Subjunctive (Mandative)",
-    rule:'After <span class="formula">that + subject</span>, use the bare base form — no -s, no -ing, no to.',
-    verbs:["recommend","suggest","insist"]
+    id:"subjunctive", num:"N°05", title:"Subjunctive — Mandative &amp; Unreal",
+    rule:'Two related but distinct patterns: <span class="formula">that + subject + base form</span> after verbs like recommend/suggest, and a separate "unreal past" after wish / it\'s time.',
+    verbs:["recommend","suggest","insist","demand","request","propose","wish","it's time"]
   },
   {
     id:"idiomatic", num:"N°06", title:"Idiomatic / Fixed",
     rule:"Breaks its own usual rule in one fossilized, memorized phrase.",
-    verbs:["dread","come"]
+    verbs:["dread","come","make / let","would rather","had better","can't help","happen to","it + adjective"]
   }
 ];
 
@@ -520,8 +520,8 @@ const DICTIONARY = {
   recommend:{category:"subjunctive", senses:[
     {label:"Mandative subjunctive — formal, with a named subject", formula:"recommend + that + subject + base form", example:"The doctor recommends that she <b>see</b> a specialist immediately."},
     {label:"Alternative — general advice, no subject", formula:"recommend + -ing", example:"For back pain, doctors often recommend <b>seeing</b> a physiotherapist."}
-  ], note:"Never 'recommend + person + to + verb' — use the that-clause with the base form, or drop the person and use -ing.",
-   mistake:'recommend her <s>to see</s> a specialist — this common pattern is NOT standard English.'},
+  ], note:"Safest patterns: the that-clause with the base form, or drop the person and use -ing. Some traditional grammars (e.g. Thomson &amp; Martinet) also list 'recommend + person + to + verb' alongside advise/allow/permit — but many teachers and style guides today treat it as non-standard or old-fashioned, so it's safer to avoid.",
+   mistake:'recommend her <s>to see</s> a specialist — widely considered non-standard today, even though a few traditional grammars list it; use "that she see..." or "seeing..." instead.'},
 
   suggest:{category:"subjunctive", senses:[
     {label:"Mandative subjunctive", formula:"suggest + that + subject + base form", example:"The manual suggests that all users <b>back up</b> their files weekly."},
@@ -532,7 +532,205 @@ const DICTIONARY = {
   insist:{category:"subjunctive", senses:[
     {label:"Mandative subjunctive — stays base form, even in the past", formula:"insist + that + subject + base form", example:"The teacher insisted that every student <b>submit</b> the essay by Friday."},
     {label:"Related pattern", formula:"insist on + -ing", example:"She insisted <b>on paying</b> the bill herself."}
-  ], note:"The subjunctive form never changes for tense or subject — it's always the bare base form."}
+  ], note:"The subjunctive form never changes for tense or subject — it's always the bare base form."},
+
+  // ---- Category 1 additions: Always Infinitive ----
+  want:{category:"infinitive", senses:[
+    {formula:"want + to + verb", example:"I want <b>to travel</b> around Europe next summer."}
+  ], note:"Expresses a desire or wish. In its everyday, personal sense it's always followed by the infinitive.",
+   mistake:'want <s>travelling</s> — not standard; "want" takes the infinitive.'},
+
+  plan:{category:"infinitive", senses:[
+    {formula:"plan + to + verb", example:"We're planning <b>to visit</b> my grandparents this weekend."}
+  ], note:"Expresses an intention or arrangement for the future.",
+   mistake:'plan <s>visiting</s> — not standard; "plan" takes the infinitive.'},
+
+  promise:{category:"infinitive", senses:[
+    {formula:"promise + to + verb", example:"He promised <b>to call</b> me as soon as he landed."}
+  ], note:"Expresses a commitment about future behavior.",
+   mistake:'promise <s>calling</s> — not standard.'},
+
+  refuse:{category:"infinitive", senses:[
+    {formula:"refuse + to + verb", example:"She refused <b>to apologize</b> for what she'd said."}
+  ], note:"Expresses a firm rejection of doing something.",
+   mistake:'refuse <s>apologizing</s> — not standard.'},
+
+  manage:{category:"infinitive", senses:[
+    {formula:"manage + to + verb", example:"Somehow, we managed <b>to finish</b> the project on time."}
+  ], note:"Expresses succeeding at something difficult.",
+   mistake:'manage <s>finishing</s> — not standard.'},
+
+  // ---- Category 2 additions: Always Gerund ----
+  mind:{category:"gerund", senses:[
+    {formula:"mind + -ing", example:"Would you mind <b>closing</b> the window? It's cold in here."}
+  ], note:"Used to politely ask about, or express (dis)comfort with, an action.",
+   mistake:'mind <s>to close</s> the window — not standard; "mind" takes the gerund.'},
+
+  finish:{category:"gerund", senses:[
+    {formula:"finish + -ing", example:"I've finally finished <b>writing</b> my essay."}
+  ], note:"Marks the completion of an activity.",
+   mistake:'finish <s>to write</s> — not standard.'},
+
+  consider:{category:"gerund", senses:[
+    {formula:"consider + -ing", example:"She's considering <b>joining</b> the debate club."}
+  ], note:"Expresses thinking about a possible action.",
+   mistake:'consider <s>to join</s> — not standard.'},
+
+  imagine:{category:"gerund", senses:[
+    {formula:"imagine + -ing", example:"Try to imagine <b>living</b> without electricity for a month."}
+  ], note:"Expresses picturing a hypothetical action or situation.",
+   mistake:'imagine <s>to live</s> — not standard.'},
+
+  quit:{category:"gerund", senses:[
+    {formula:"quit + -ing", example:"He finally quit <b>biting</b> his nails."}
+  ], note:"Means to stop a habit — very close in use to 'stop (habit)' and 'give up'.",
+   mistake:'quit <s>to bite</s> — not standard.'},
+
+  admit:{category:"gerund", senses:[
+    {formula:"admit + -ing", example:"She admitted <b>copying</b> her friend's homework."}
+  ], note:"Used to acknowledge something, often something you did wrong.",
+   mistake:'admit <s>to copy</s> — not standard; "admit" takes the gerund directly.'},
+
+  // ---- Category 3 additions: Both — Change of Meaning ----
+  forget:{category:"meaning", senses:[
+    {label:"Future duty — fail to do something you should", formula:"forget + to + verb", example:"Don't forget <b>to bring</b> your permission slip tomorrow."},
+    {label:"Past memory — fail to recall something happened", formula:"forget + -ing", example:"I'll never forget <b>meeting</b> her for the first time."}
+  ], note:"The direct partner of 'remember' — the same future-duty vs. past-memory contrast, just negative."},
+
+  regret:{category:"meaning", senses:[
+    {label:"Past action — feel sorry about something you did", formula:"regret + -ing", example:"He regretted <b>lending</b> her the money."},
+    {label:"Formal announcement of bad news", formula:"regret + to + verb", example:"We regret <b>to inform</b> you that your application was unsuccessful."}
+  ], note:"The infinitive form is a fixed, formal pattern for delivering unwelcome news — you'll mostly meet it in official letters and announcements."},
+
+  mean:{category:"meaning", senses:[
+    {label:"Impersonal — result in / involve", formula:"mean + -ing", example:"Missing the last bus means <b>waiting</b> another hour."},
+    {label:"Personal — intend", formula:"mean + to + verb", example:"I didn't mean <b>to upset</b> you."}
+  ], note:"'Mean + -ing' talks about consequences; 'mean + to + verb' talks about a person's intention."},
+
+  "go on":{category:"meaning", senses:[
+    {label:"Continue the same activity", formula:"go on + -ing", example:"Despite the rain, they went on <b>playing</b> until the final whistle."},
+    {label:"Move on to a new, different activity", formula:"go on + to + verb", example:"She went on <b>to become</b> the company's youngest CEO."}
+  ], note:"'Go on doing' = keep doing the same thing. 'Go on to do' = finish one thing and move to something new."},
+
+  afraid:{category:"meaning", senses:[
+    {label:"Fear of something accidental / out of your control", formula:"afraid of + -ing", example:"He's afraid of <b>losing</b> his job in the next round of cuts."},
+    {label:"Too frightened to act deliberately", formula:"afraid + to + verb", example:"She was afraid <b>to speak</b> up in front of the whole class."}
+  ], note:"This is an adjective, not a verb — but it follows very similar logic to 'remember' and 'stop': involuntary fear (-ing) vs. a deliberate choice not to act (to + verb)."},
+
+  sorry:{category:"meaning", senses:[
+    {label:"Apologizing for a past action", formula:"sorry for/about + -ing", example:"I'm sorry for <b>shouting</b> at you earlier."},
+    {label:"Regret or sympathy about a present situation", formula:"sorry + to + verb", example:"I'm sorry <b>to hear</b> that your grandmother is unwell."}
+  ], note:"Also an adjective, not a verb. 'Sorry for doing' looks back at your own past action; 'sorry to do' expresses sympathy about how things currently are."},
+
+  like:{category:"meaning", senses:[
+    {label:"General enjoyment", formula:"like + -ing", example:"I like <b>swimming</b> — it's my favorite way to relax."},
+    {label:"Habitual choice — something wise or useful, not necessarily fun", formula:"like + to + verb", example:"I like <b>to go</b> to the dentist twice a year, even though I don't enjoy it."}
+  ], note:"Some grammars describe this as a subtle tendency rather than a strict rule — in casual speech the two forms often overlap. The same pattern is sometimes applied to love, hate, and prefer."},
+
+  love:{category:"meaning", senses:[
+    {label:"General enjoyment", formula:"love + -ing", example:"She loves <b>painting</b> in her free time."},
+    {label:"Habitual choice", formula:"love + to + verb", example:"He loves <b>to start</b> his mornings with a long run, rain or shine."}
+  ], note:"Follows the same enjoyment-vs-habit tendency as 'like' — though in everyday speech, both forms are often used interchangeably."},
+
+  hate:{category:"meaning", senses:[
+    {label:"General dislike", formula:"hate + -ing", example:"I hate <b>waiting</b> in long queues."},
+    {label:"Habitual choice", formula:"hate + to + verb", example:"I hate <b>to bother</b> you, but could I ask a quick favor?"}
+  ], note:"The infinitive is common in polite, formulaic apologies ('I hate to bother you, but...')."},
+
+  prefer:{category:"meaning", senses:[
+    {label:"General preference", formula:"prefer + -ing (to + -ing)", example:"I prefer <b>walking</b> to cycling when the weather's nice."},
+    {label:"Preference for one specific occasion", formula:"prefer + to + verb (rather than + verb)", example:"Today, I'd prefer <b>to stay</b> in rather than go out."}
+  ], note:"Compare with the fixed phrase 'would prefer + to + verb', which always takes the infinitive regardless of context."},
+
+  // ---- Category 4 additions: Both — Change of Syntax ----
+  encourage:{category:"syntax", senses:[
+    {label:"With a personal object", formula:"encourage + person + to + verb", example:"Her parents encouraged her <b>to apply</b> for the scholarship."},
+    {label:"No personal object", formula:"encourage + -ing", example:"The gym encourages <b>booking</b> classes in advance."}
+  ], note:"Follows the same object-rule pattern as advise/allow/forbid."},
+
+  permit:{category:"syntax", senses:[
+    {label:"With a personal object", formula:"permit + person + to + verb", example:"The rules permit members <b>to bring</b> one guest each."},
+    {label:"No personal object", formula:"permit + -ing", example:"The venue does not permit <b>filming</b> during the performance."}
+  ], note:"Another verb in the same 'advise' family: object → infinitive, no object → gerund."},
+
+  invite:{category:"syntax", senses:[
+    {label:"Always with a personal object", formula:"invite + person + to + verb", example:"They invited us <b>to join</b> them for dinner."}
+  ], note:"Like 'teach', this is transitive-only — it always needs a named person before the infinitive."},
+
+  remind:{category:"syntax", senses:[
+    {label:"Always with a personal object", formula:"remind + person + to + verb", example:"Can you remind me <b>to email</b> the teacher tonight?"}
+  ], note:"Transitive-only, just like 'teach' and 'invite'."},
+
+  begin:{category:"syntax", senses:[
+    {label:"Usually free to use either form — except after the progressive", formula:"be beginning + to + verb (not + -ing)", example:"It was beginning <b>to get</b> dark by the time we left."}
+  ], note:"Behaves exactly like 'start': interchangeable in most contexts, but switches to the infinitive right after its own -ing form to avoid two -ings in a row."},
+
+  continue:{category:"syntax", senses:[
+    {label:"Usually free to use either form", formula:"continue + -ing / to + verb", example:"Please continue <b>working</b> quietly until the bell rings."}
+  ], note:"One of the few verbs that's genuinely neutral in almost every context — both forms are equally natural."},
+
+  cease:{category:"syntax", senses:[
+    {label:"Usually free to use either form (formal)", formula:"cease + -ing / to + verb", example:"The factory ceased <b>producing</b> that model last year."}
+  ], note:"A formal synonym for 'stop' — behaves like the neutral aspectual verbs (begin, start, continue), not like the meaning-changing 'stop'."},
+
+  need:{category:"syntax", senses:[
+    {label:"Personal, active obligation", formula:"need + to + verb", example:"I need <b>to finish</b> this report before tonight."},
+    {label:"Passive meaning — no personal object", formula:"need + -ing", example:"The car needs <b>washing</b>."}
+  ], note:"'Needs washing' means 'needs to be washed' — the gerund quietly carries a passive meaning here, describing what should be done to the subject, not who's doing it."},
+
+  require:{category:"syntax", senses:[
+    {label:"With a personal object", formula:"require + person + to + verb", example:"The course requires students <b>to attend</b> every seminar."},
+    {label:"Passive meaning — no personal object", formula:"require + -ing", example:"This machine requires <b>servicing</b> every six months."}
+  ], note:"Like 'need', the object-less gerund form describes what should be done to the subject, not who's doing it."},
+
+  // ---- Category 5 additions: Subjunctive ----
+  demand:{category:"subjunctive", senses:[
+    {label:"Mandative subjunctive", formula:"demand + that + subject + base form", example:"The union demanded that management <b>reconsider</b> the decision."}
+  ], note:"Same pattern as 'insist' — the base form never changes, whatever the tense or subject."},
+
+  request:{category:"subjunctive", senses:[
+    {label:"Mandative subjunctive (formal)", formula:"request + that + subject + base form", example:"We request that all guests <b>arrive</b> fifteen minutes early."}
+  ], note:"Common in formal writing — invitations, official notices, announcements."},
+
+  propose:{category:"subjunctive", senses:[
+    {label:"Mandative subjunctive", formula:"propose + that + subject + base form", example:"She proposed that the meeting <b>be</b> postponed until Friday."}
+  ], note:"Notice 'be', not 'is' — the subjunctive uses the base form even for the verb 'be'."},
+
+  wish:{category:"subjunctive", senses:[
+    {label:"Unreal past subjunctive — a different type from mandative", formula:"wish + subject + were/past tense", example:"I wish I <b>were</b> taller."}
+  ], note:"A completely different kind of subjunctive from recommend/suggest/insist — it expresses something unreal or impossible, and famously uses 'were' instead of 'was', even with I/he/she/it."},
+
+  "it's time":{category:"subjunctive", senses:[
+    {label:"Unreal past subjunctive", formula:"it's time + subject + past tense", example:"It's time we <b>left</b> — the film starts in ten minutes."}
+  ], note:"Even though nothing happened in the past, 'it's time' triggers the same past-tense-for-unreal-present pattern as 'wish' and 'if I were you'."},
+
+  // ---- Category 6 additions: Idiomatic / Fixed ----
+  "make / let":{category:"idiomatic", senses:[
+    {label:"Causative — bare infinitive (no 'to')", formula:"make/let + person + verb (no to)", example:"Her joke made everyone <b>laugh</b> out loud."}
+  ], note:"These causative verbs drop 'to' entirely — a common mistake is inserting it. Compare: 'She let him go' (correct) vs. 'She let him to go' (incorrect).",
+   mistake:'made him <s>to laugh</s> — the bare infinitive never takes "to" after make/let.'},
+
+  "would rather":{category:"idiomatic", senses:[
+    {label:"Preference — bare infinitive", formula:"would rather + verb (no to)", example:"I'd rather <b>stay</b> home tonight than go to the party."}
+  ], note:"Like 'had better', this modal-like phrase is always followed by the bare infinitive, with no 'to'.",
+   mistake:'would rather <s>to stay</s> — no "to" after "would rather".'},
+
+  "had better":{category:"idiomatic", senses:[
+    {label:"Strong advice or warning — bare infinitive", formula:"had better + verb (no to)", example:"You'd better <b>hurry</b>, or you'll miss the bus."}
+  ], note:"Despite looking like a past tense, 'had better' is about the present or future — and always drops 'to'.",
+   mistake:'had better <s>to hurry</s> — no "to" after "had better".'},
+
+  "can't help":{category:"idiomatic", senses:[
+    {label:"Cannot stop oneself", formula:"can't help + -ing", example:"I can't help <b>laughing</b> every time I see that video."}
+  ], note:"This one actually takes the gerund, not the bare infinitive you might expect — worth memorizing as its own exception."},
+
+  "happen to":{category:"idiomatic", senses:[
+    {label:"Chance / coincidence", formula:"happen + to + verb", example:"I happened <b>to see</b> her at the supermarket yesterday."}
+  ], note:"Used to suggest something occurred by chance, almost by accident."},
+
+  "it + adjective":{category:"idiomatic", senses:[
+    {label:"Preparatory 'it' — delays the real subject", formula:"It is/was + adjective + to + verb", example:"It was <b>nice</b> to see you again after all these years."}
+  ], note:"'It' here is a placeholder subject — the real subject is the infinitive phrase at the end. Very common with adjectives like important, easy, hard, difficult."}
 };
 
 const panelGrid = document.getElementById("panelGrid");
